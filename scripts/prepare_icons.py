@@ -61,6 +61,21 @@ EXCLUDED_EXACT = {
     "planet-route",
     "fish-entity",
     "lightning",
+    # Editor / debug-only or non-gameplay items
+    "loader",
+    "fast-loader",
+    "express-loader",
+    "turbo-loader",
+    "linked-belt",
+    "linked-chest-icon",
+    "infinity-chest",
+    "heat-interface",
+    "market",
+    "coin",
+    "cargo-unloading-bay",
+    "space-platform-surface",
+    "copy-paste-tool",
+    "cut-paste-tool",
 }
 
 VARIANT_RE = re.compile(r"^(.+)-([1-5])$")
