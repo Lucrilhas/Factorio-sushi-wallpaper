@@ -82,9 +82,21 @@
           { "label": "Vortex / Spiral", "value": "vortex" }
         ]
       },
-      "mouse_interaction": {
+      "flip_y_mode": {
         "index": 6,
         "order": 106,
+        "text": "Vertical Flip (Y-Axis)",
+        "type": "combo",
+        "value": "none",
+        "options": [
+          { "label": "Off (Upright Only)", "value": "none" },
+          { "label": "Mixed (Include Flipped Y)", "value": "mixed" },
+          { "label": "All Flipped Y", "value": "all" }
+        ]
+      },
+      "mouse_interaction": {
+        "index": 7,
+        "order": 107,
         "text": "Mouse Interaction",
         "type": "bool",
         "value": true
@@ -93,10 +105,10 @@
         "condition": "mouse_interaction.value == true",
         "editable": true,
         "fraction": true,
-        "index": 7,
+        "index": 8,
         "max": 3.0,
         "min": 0.2,
-        "order": 107,
+        "order": 108,
         "precision": 2,
         "step": 0.1,
         "text": "Mouse Repulsion Strength",
@@ -104,8 +116,8 @@
         "value": 1.0
       },
       "bg_color": {
-        "index": 8,
-        "order": 108,
+        "index": 9,
+        "order": 109,
         "text": "Background Color",
         "type": "color",
         "value": "0 0 0"

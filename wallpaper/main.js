@@ -17,6 +17,7 @@
     speed: 1.0,
     iconScale: 1.0,
     motionMode: "elliptical", // "elliptical" | "drift" | "vortex"
+    flipYMode: "none", // "none" | "mixed" | "all"
     mouseInteraction: true,
     mouseStrength: 1.0,
     bgColor: "#000000",
@@ -178,6 +179,7 @@
       depth, // 0.45..1.0 (back to front)
       alpha: 0.48 + depth * 0.52,
       scaleJitter: randRange(0.84, 1.16) * (0.62 + depth * 0.48),
+      randomFlipY: Math.random() < 0.5,
 
       // Stratified normalized anchor (0..1) so resize preserves balance
       normX: slotX,
@@ -293,6 +295,7 @@
     const cy = h * 0.5;
     const speed = config.speed;
     const mode = config.motionMode;
+    const flipYMode = config.flipYMode;
     const baseSize = BASE_ICON_PX * config.iconScale;
     const mouseEnabled = config.mouseInteraction && state.mouse.active;
     const mouseX = state.mouse.x;
@@ -416,18 +419,39 @@
       const atlasImg = atlases[item.atlas];
       if (!atlasImg) continue;
 
+      const shouldFlipY =
+        flipYMode === "all" || (flipYMode === "mixed" && p.randomFlipY);
+
       ctx.globalAlpha = p.alpha;
-      ctx.drawImage(
-        atlasImg,
-        item.x,
-        item.y,
-        item.w,
-        item.h,
-        drawX - half,
-        drawY - half,
-        size,
-        size
-      );
+      if (shouldFlipY) {
+        ctx.save();
+        ctx.translate(drawX, drawY);
+        ctx.scale(1, -1);
+        ctx.drawImage(
+          atlasImg,
+          item.x,
+          item.y,
+          item.w,
+          item.h,
+          -half,
+          -half,
+          size,
+          size
+        );
+        ctx.restore();
+      } else {
+        ctx.drawImage(
+          atlasImg,
+          item.x,
+          item.y,
+          item.w,
+          item.h,
+          drawX - half,
+          drawY - half,
+          size,
+          size
+        );
+      }
     }
 
     ctx.globalAlpha = 1;
@@ -526,6 +550,9 @@
       if (properties.motion_mode) {
         config.motionMode = properties.motion_mode.value || "elliptical";
       }
+      if (properties.flip_y_mode) {
+        config.flipYMode = properties.flip_y_mode.value || "none";
+      }
       if (properties.mouse_interaction) {
         config.mouseInteraction = Boolean(properties.mouse_interaction.value);
       }
@@ -575,6 +602,7 @@
     iconScale: document.getElementById("ctrl-icon-scale"),
     valIconScale: document.getElementById("val-icon-scale"),
     motionMode: document.getElementById("ctrl-motion-mode"),
+    flipYMode: document.getElementById("ctrl-flip-y-mode"),
     mouseInteraction: document.getElementById("ctrl-mouse-interaction"),
     mouseStrengthRow: document.getElementById("ctrl-mouse-strength-row"),
     mouseStrength: document.getElementById("ctrl-mouse-strength"),
@@ -598,6 +626,7 @@
     ui.iconScale.value = String(config.iconScale);
     ui.valIconScale.textContent = `${config.iconScale.toFixed(2)}x`;
     ui.motionMode.value = config.motionMode;
+    ui.flipYMode.value = config.flipYMode;
     ui.mouseInteraction.checked = config.mouseInteraction;
     ui.mouseStrengthRow.classList.toggle("hidden", !config.mouseInteraction);
     ui.mouseStrength.value = String(config.mouseStrength);
@@ -613,6 +642,7 @@
     if (params.get("preset")) config.preset = params.get("preset");
     if (params.get("filter")) config.customFilter = params.get("filter");
     if (params.get("mode")) config.motionMode = params.get("mode");
+    if (params.get("flipy")) config.flipYMode = params.get("flipy");
     if (params.get("count")) config.itemCount = clamp(Number(params.get("count")) || 250, 50, 2000);
     if (params.get("scale")) config.iconScale = clamp(Number(params.get("scale")) || 1.0, 0.4, 2.0);
 
@@ -661,6 +691,10 @@
 
     ui.motionMode.addEventListener("change", () => {
       config.motionMode = ui.motionMode.value;
+    });
+
+    ui.flipYMode.addEventListener("change", () => {
+      config.flipYMode = ui.flipYMode.value;
     });
 
     ui.mouseInteraction.addEventListener("change", () => {
