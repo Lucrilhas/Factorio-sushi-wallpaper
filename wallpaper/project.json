@@ -18,8 +18,11 @@
           { "label": "Vulcanus", "value": "vulcanus" },
           { "label": "Gleba", "value": "gleba" },
           { "label": "Aquilo", "value": "aquilo" },
+          { "label": "Space & Platforms", "value": "space" },
           { "label": "Science Packs", "value": "science" },
           { "label": "Logistics & Belts", "value": "logistics" },
+          { "label": "Nauvis Biters", "value": "nauvis_biters" },
+          { "label": "All Enemies", "value": "enemies" },
           { "label": "Custom Filter", "value": "custom" }
         ]
       },

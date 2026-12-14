@@ -9,8 +9,8 @@ A native **HTML5 Canvas** Web Wallpaper for **Wallpaper Engine** featuring hundr
   - `Popular Items (Base)` — iconic base-game circuits, gears, plates, belts, inserters, assemblers, modules, robots, science packs
   - `Popular Items (Space Age)` — highlights from the Space Age expansion and space platforms
   - `All Items (Base + Space Age)` — full catalog
-  - Planet presets: `Fulgora`, `Vulcanus`, `Gleba`, `Aquilo`
-  - Category presets: `Science Packs`, `Logistics & Belts`
+  - Planet & space presets: `Fulgora`, `Vulcanus`, `Gleba`, `Aquilo`, `Space & Platforms`
+  - Category & enemy presets: `Science Packs`, `Logistics & Belts`, `Nauvis Biters`, `All Enemies`
   - `Custom Filter` — comma-separated keyword filter directly inside Wallpaper Engine (e.g. `circuit, gear, holmium, science`)
 - **Motion Modes:**
   - **Elliptical Orbit** (original swirling screensaver style, continuous without loop cuts)
