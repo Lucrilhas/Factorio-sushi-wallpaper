@@ -82,16 +82,16 @@
           { "label": "Vortex / Spiral", "value": "vortex" }
         ]
       },
-      "flip_y_mode": {
+      "flip_x_mode": {
         "index": 6,
         "order": 106,
-        "text": "Vertical Flip (Y-Axis)",
+        "text": "Horizontal Mirror (Flip Left/Right)",
         "type": "combo",
         "value": "none",
         "options": [
-          { "label": "Off (Upright Only)", "value": "none" },
-          { "label": "Mixed (Include Flipped Y)", "value": "mixed" },
-          { "label": "All Flipped Y", "value": "all" }
+          { "label": "Off (Normal)", "value": "none" },
+          { "label": "Mixed (Include Mirrored)", "value": "mixed" },
+          { "label": "All Mirrored", "value": "all" }
         ]
       },
       "mouse_interaction": {
