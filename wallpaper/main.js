@@ -243,7 +243,7 @@
       return;
     }
 
-    const targetCount = clamp(Math.round(config.itemCount), 10, 1000);
+    const targetCount = clamp(Math.round(config.itemCount), 10, 2000);
 
     // Build a balanced shuffled bag so every icon in the preset appears evenly
     let bag = [];
@@ -515,7 +515,7 @@
         if (config.preset === "custom") poolChanged = true;
       }
       if (properties.item_count) {
-        config.itemCount = clamp(Number(properties.item_count.value) || 250, 50, 800);
+        config.itemCount = clamp(Number(properties.item_count.value) || 250, 50, 2000);
         countChanged = true;
       }
       if (properties.speed) {
@@ -614,7 +614,7 @@
     if (params.get("preset")) config.preset = params.get("preset");
     if (params.get("filter")) config.customFilter = params.get("filter");
     if (params.get("mode")) config.motionMode = params.get("mode");
-    if (params.get("count")) config.itemCount = clamp(Number(params.get("count")) || 250, 50, 800);
+    if (params.get("count")) config.itemCount = clamp(Number(params.get("count")) || 250, 50, 2000);
     if (params.get("scale")) config.iconScale = clamp(Number(params.get("scale")) || 1.0, 0.4, 2.0);
 
     if (params.get("preview") === "0" || typeof window.wallpaperRegisterAudioListener === "function") {
