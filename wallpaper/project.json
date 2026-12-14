@@ -1,0 +1,121 @@
+{
+  "contentrating": "Everyone",
+  "description": "Swirling Factorio & Factorio: Space Age items running natively at 60+ FPS on HTML5 Canvas. Choose curated presets (Popular Base, Popular Space Age, Fulgora, Vulcanus, Gleba, Aquilo, Science Packs, Logistics, All Items) or enter your own Custom Filter keywords.\n\nCredits:\n- Original inspiration: u/GermanCrow (Reddit r/factorio/comments/1y6msdz/desktop_screensaver/ & r/Factoriohno/comments/1y6msud/desktop_screensaver/)\n- Game sprites & IP: Wube Software (Factorio & Factorio: Space Age). Fan-made, non-commercial project.",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "preset": {
+        "index": 0,
+        "order": 100,
+        "text": "Item Preset",
+        "type": "combo",
+        "value": "popular_base",
+        "options": [
+          { "label": "Popular Items (Base)", "value": "popular_base" },
+          { "label": "Popular Items (Space Age)", "value": "popular_space_age" },
+          { "label": "All Items (Base + Space Age)", "value": "all" },
+          { "label": "Fulgora", "value": "fulgora" },
+          { "label": "Vulcanus", "value": "vulcanus" },
+          { "label": "Gleba", "value": "gleba" },
+          { "label": "Aquilo", "value": "aquilo" },
+          { "label": "Science Packs", "value": "science" },
+          { "label": "Logistics & Belts", "value": "logistics" },
+          { "label": "Custom Filter", "value": "custom" }
+        ]
+      },
+      "custom_filter": {
+        "condition": "preset.value == 'custom'",
+        "index": 1,
+        "order": 101,
+        "text": "Custom Filter (comma-separated keywords)",
+        "type": "textinput",
+        "value": "circuit, gear, holmium, science"
+      },
+      "item_count": {
+        "editable": true,
+        "index": 2,
+        "max": 800,
+        "min": 50,
+        "order": 102,
+        "text": "Item Density",
+        "type": "slider",
+        "value": 250
+      },
+      "speed": {
+        "editable": true,
+        "fraction": true,
+        "index": 3,
+        "max": 3.0,
+        "min": 0.1,
+        "order": 103,
+        "precision": 2,
+        "step": 0.1,
+        "text": "Animation Speed",
+        "type": "slider",
+        "value": 1.0
+      },
+      "icon_scale": {
+        "editable": true,
+        "fraction": true,
+        "index": 4,
+        "max": 2.0,
+        "min": 0.4,
+        "order": 104,
+        "precision": 2,
+        "step": 0.05,
+        "text": "Icon Scale",
+        "type": "slider",
+        "value": 1.0
+      },
+      "motion_mode": {
+        "index": 5,
+        "order": 105,
+        "text": "Motion Mode",
+        "type": "combo",
+        "value": "elliptical",
+        "options": [
+          { "label": "Elliptical Orbit (Original Style)", "value": "elliptical" },
+          { "label": "Free Drift", "value": "drift" },
+          { "label": "Vortex / Spiral", "value": "vortex" }
+        ]
+      },
+      "mouse_interaction": {
+        "index": 6,
+        "order": 106,
+        "text": "Mouse Interaction",
+        "type": "bool",
+        "value": true
+      },
+      "mouse_strength": {
+        "condition": "mouse_interaction.value == true",
+        "editable": true,
+        "fraction": true,
+        "index": 7,
+        "max": 3.0,
+        "min": 0.2,
+        "order": 107,
+        "precision": 2,
+        "step": 0.1,
+        "text": "Mouse Repulsion Strength",
+        "type": "slider",
+        "value": 1.0
+      },
+      "bg_color": {
+        "index": 8,
+        "order": 108,
+        "text": "Background Color",
+        "type": "color",
+        "value": "0 0 0"
+      }
+    }
+  },
+  "preview": "preview.jpg",
+  "tags": [
+    "Game",
+    "Abstract",
+    "2D",
+    "Customizable"
+  ],
+  "title": "Factorio Swirling Items (Base & Space Age)",
+  "type": "web"
+}

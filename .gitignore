@@ -1,0 +1,27 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Generated Factorio game assets (do not commit copyrighted sprites)
+wallpaper/assets/
+wallpaper/manifest.js
+wallpaper/manifest.json
+
+# Packaging / build outputs
+dist/
+build/
+*.zip
+*.pkg
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

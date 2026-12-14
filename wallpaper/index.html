@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factorio Swirling Items — Wallpaper Engine</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="wallpaper-canvas" aria-label="Factorio Swirling Items Wallpaper"></canvas>
+
+  <div id="status-banner" class="status-banner hidden" role="status"></div>
+
+  <!-- Local browser preview controls (automatically hidden inside Wallpaper Engine) -->
+  <aside id="debug-panel" class="debug-panel hidden" aria-label="Preview Controls">
+    <div class="debug-header">
+      <div class="debug-title">
+        <span class="debug-dot"></span>
+        <span>Preview Controls</span>
+      </div>
+      <div class="debug-meta">
+        <span id="debug-stats" class="debug-stats">-- FPS</span>
+        <button id="debug-toggle" type="button" class="debug-toggle" title="Collapse/Expand">Hide</button>
+      </div>
+    </div>
+
+    <div id="debug-body" class="debug-body">
+      <label class="ctrl-row">
+        <span>Item Preset</span>
+        <select id="ctrl-preset">
+          <option value="popular_base">Popular Items (Base)</option>
+          <option value="popular_space_age">Popular Items (Space Age)</option>
+          <option value="all">All Items (Base + Space Age)</option>
+          <option value="fulgora">Fulgora</option>
+          <option value="vulcanus">Vulcanus</option>
+          <option value="gleba">Gleba</option>
+          <option value="aquilo">Aquilo</option>
+          <option value="science">Science Packs</option>
+          <option value="logistics">Logistics &amp; Belts</option>
+          <option value="custom">Custom Filter</option>
+        </select>
+      </label>
+
+      <label id="ctrl-custom-row" class="ctrl-row hidden">
+        <span>Custom Filter <small>(comma-separated)</small></span>
+        <input id="ctrl-custom-filter" type="text" value="circuit, gear, holmium, science" placeholder="e.g. circuit, gear, holmium">
+      </label>
+
+      <label class="ctrl-row">
+        <span>Item Density <strong id="val-item-count">250</strong></span>
+        <input id="ctrl-item-count" type="range" min="50" max="800" step="10" value="250">
+      </label>
+
+      <label class="ctrl-row">
+        <span>Animation Speed <strong id="val-speed">1.0x</strong></span>
+        <input id="ctrl-speed" type="range" min="0.1" max="3.0" step="0.1" value="1.0">
+      </label>
+
+      <label class="ctrl-row">
+        <span>Icon Scale <strong id="val-icon-scale">1.00x</strong></span>
+        <input id="ctrl-icon-scale" type="range" min="0.4" max="2.0" step="0.05" value="1.0">
+      </label>
+
+      <label class="ctrl-row">
+        <span>Motion Mode</span>
+        <select id="ctrl-motion-mode">
+          <option value="elliptical">Elliptical Orbit (Original)</option>
+          <option value="drift">Free Drift</option>
+          <option value="vortex">Vortex / Spiral</option>
+        </select>
+      </label>
+
+      <label class="ctrl-row ctrl-inline">
+        <span>Mouse Interaction</span>
+        <input id="ctrl-mouse-interaction" type="checkbox" checked>
+      </label>
+
+      <label id="ctrl-mouse-strength-row" class="ctrl-row">
+        <span>Mouse Strength <strong id="val-mouse-strength">1.0x</strong></span>
+        <input id="ctrl-mouse-strength" type="range" min="0.2" max="3.0" step="0.1" value="1.0">
+      </label>
+
+      <label class="ctrl-row ctrl-inline">
+        <span>Background Color</span>
+        <input id="ctrl-bg-color" type="color" value="#000000">
+      </label>
+    </div>
+  </aside>
+
+  <script src="manifest.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
