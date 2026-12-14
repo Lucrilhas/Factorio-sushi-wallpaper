@@ -165,9 +165,8 @@
     const aspect = randRange(0.55, 1.0);
     const dir = Math.random() < 0.8 ? 1 : -1;
 
-    // Vortex parameters
-    const maxRadius = Math.hypot(state.width * 0.56, state.height * 0.56);
-    const vortexRadius = Math.sqrt(Math.random()) * maxRadius + 24;
+    // Vortex parameters (normalized 0..1 radius mapped to viewport semi-axes so items stay onscreen)
+    const vortexNormR = Math.sqrt(randRange(0.006, 1.0));
     const vortexAngle = Math.random() * TWO_PI;
 
     // Drift parameters
@@ -203,11 +202,10 @@
       driftSwayPhase: Math.random() * TWO_PI,
 
       // Vortex mode
-      vortexRadius,
+      vortexNormR,
       vortexAngle,
       vortexOmega:
-        (0.18 + 0.52 * (1 - clamp(vortexRadius / maxRadius, 0, 1))) *
-        randRange(0.82, 1.18),
+        (0.18 + 0.58 * (1 - vortexNormR)) * randRange(0.84, 1.16),
       vortexWavePhase: Math.random() * TWO_PI,
 
       // Interactive mouse repulsion offset & velocity
@@ -312,7 +310,8 @@
     ctx.fillRect(0, 0, w, h);
 
     const wrapMargin = Math.max(80, baseSize * 1.6);
-    const screenAspect = Math.max(0.65, Math.min(2.2, w / Math.max(1, h)));
+    const vortexMaxRx = Math.max(40, cx - baseSize * 0.35);
+    const vortexMaxRy = Math.max(40, cy - baseSize * 0.35);
     const springK = 14;
     const damping = Math.exp(-5.5 * dt);
 
@@ -347,12 +346,12 @@
         baseX = p.driftX;
         baseY = p.driftY;
       } else {
-        // Vortex / Spiral
+        // Vortex / Spiral fitted cleanly inside viewport bounds
         const angle = p.vortexAngle + t * p.vortexOmega;
-        const breathe = 1 + 0.06 * Math.sin(t * 0.85 + p.vortexWavePhase);
-        const r = p.vortexRadius * breathe;
-        baseX = cx + Math.cos(angle) * r * Math.pow(screenAspect, 0.35);
-        baseY = cy + Math.sin(angle) * r * Math.pow(screenAspect, -0.25);
+        const breathe = 1 + 0.035 * Math.sin(t * 0.85 + p.vortexWavePhase);
+        const rNorm = p.vortexNormR * breathe;
+        baseX = cx + Math.cos(angle) * vortexMaxRx * rNorm;
+        baseY = cy + Math.sin(angle) * vortexMaxRy * rNorm;
       }
 
       // Smooth spring-damped mouse repulsion
