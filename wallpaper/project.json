@@ -1,9 +1,15 @@
 {
   "contentrating": "Everyone",
-  "description": "Swirling Factorio & Factorio: Space Age items running natively at 60+ FPS on HTML5 Canvas. Choose curated presets (Popular Base, Popular Space Age, Fulgora, Vulcanus, Gleba, Aquilo, Science Packs, Logistics, All Items) or enter your own Custom Filter keywords.\n\nCredits:\n- Original inspiration: u/GermanCrow (Reddit r/factorio/comments/1y6msdz/desktop_screensaver/ & r/Factoriohno/comments/1y6msud/desktop_screensaver/)\n- Game sprites & IP: Wube Software (Factorio & Factorio: Space Age). Fan-made, non-commercial project.",
+  "description": "Swirling Factorio & Factorio: Space Age items running natively at 60+ FPS on HTML5 Canvas. Choose curated presets (Popular Base, Popular Space Age, Fulgora, Vulcanus, Gleba, Aquilo, Space & Platforms, Science Packs, Logistics, Nauvis Biters, All Enemies, All Items) or enter your own Custom Filter keywords.\n\nCredits:\n- Original inspiration: u/GermanCrow (Reddit r/factorio/comments/1y6msdz/desktop_screensaver/ & r/Factoriohno/comments/1y6msud/desktop_screensaver/)\n- Game sprites & IP: Wube Software (Factorio & Factorio: Space Age). Fan-made, non-commercial project.",
   "file": "index.html",
   "general": {
     "properties": {
+      "schemecolor": {
+        "order": 0,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0 0 0"
+      },
       "preset": {
         "index": 0,
         "order": 100,
@@ -122,7 +128,8 @@
         "type": "color",
         "value": "0 0 0"
       }
-    }
+    },
+    "supportsaudioprocessing": false
   },
   "preview": "preview.jpg",
   "tags": [
